@@ -144,7 +144,7 @@ builds:
 ```
 output/idbloader.img       DDR init + miniloader, for sector 64
 output/uboot.img           U-Boot for the miniloader, for sector 0x4000
-output/u-boot-denver-frameo_2026.10-1_armhf.deb
+output/u-boot-denver-frameo_2026.10-2_armhf.deb
                            both in /usr/lib/u-boot/denver-frameo/
 ```
 
@@ -166,6 +166,12 @@ the kernel from the FAT boot partition (`uEnv.txt`, rescue initramfs or
 Debian with `rootdev`), first from the SD card (`sdboot`), then from the
 eMMC (`emmcboot`). A bootable SD card always wins, so it is also the way
 back from a broken eMMC installation.
+
+On the F606C, U-Boot drives the power hold line high (GPIO2_B5, called
+`C13` by U-Boot) before looking for a bootable SD card. This allowed a
+PFF-1024BMK3 to start when DC power returned without pressing the power
+button. With `bootdelay=0` there is no countdown. To interrupt autoboot,
+send a key over UART during startup instead of waiting for the prompt.
 
 ### U-Boot patches
 
